@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="SwagLabs Regression Suite" parallel="methods" thread-count="2">
+    <listeners>
+        <listener class-name="com.swaglabs.listeners.TestListener"/>
+    </listeners>
+    <test name="Swaglabs Login and E2E Regression">
+        <classes>
+            <class name="com.swaglabs.tests.LoginTest"/>
+            <class name="com.swaglabs.tests.CheckoutTest"/>
+        </classes>
+    </test>
+</suite>
