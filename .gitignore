@@ -16,6 +16,7 @@ logs/
 *.iws
 *.iml
 *.ipr
+GEMINI.md
 
 ### Eclipse ###
 .apt_generated
