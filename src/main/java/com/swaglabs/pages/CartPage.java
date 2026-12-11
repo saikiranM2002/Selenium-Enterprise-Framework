@@ -14,7 +14,7 @@ public class CartPage extends BasePage {
     }
 
     public boolean isProductInCart(String productName) {
-        By dynamicXpath = By.xpath("//div[@class='inventory_item_name' and text()='" + productName + "']");
+        By dynamicXpath = By.xpath("//span[@class='inventory_item_name' and text()='" + productName + "']");
         try {
             utils.waitForVisibility(dynamicXpath);
             return true;
