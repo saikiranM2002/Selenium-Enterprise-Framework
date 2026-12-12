@@ -14,6 +14,7 @@ public class ElementUtils {
     private WebDriver driver;
     private WebDriverWait wait;
     private static final Logger logger = LogManager.getLogger(ElementUtils.class);
+
     public ElementUtils(WebDriver driver, int timeoutInSeconds) {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(timeoutInSeconds));

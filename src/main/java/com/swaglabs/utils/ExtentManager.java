@@ -9,7 +9,8 @@ public class ExtentManager {
 
     public static synchronized ExtentReports getInstance() {
         if (extent == null) {
-            ExtentSparkReporter spark = new ExtentSparkReporter(System.getProperty("user.dir") + "/reports/ExtentReport.html");
+            ExtentSparkReporter spark = new ExtentSparkReporter(
+                    System.getProperty("user.dir") + "/reports/ExtentReport.html");
             spark.config().setTheme(Theme.STANDARD);
             spark.config().setDocumentTitle("SwagLabs Automation Report");
             spark.config().setReportName("Regression Test Results");
@@ -18,6 +19,7 @@ public class ExtentManager {
             extent.attachReporter(spark);
             extent.setSystemInfo("Tester", "Saikiran");
             extent.setSystemInfo("Environment", "QA");
+
         }
         return extent;
     }

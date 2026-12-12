@@ -33,7 +33,9 @@ public class TestListener implements ITestListener {
 
     @Override
     public void onTestSkipped(ITestResult result) {
-        test.get().skip(result.getThrowable());
+        if (test.get() != null) {
+            test.get().skip(result.getThrowable());
+        }
         logger.warn("Test SKIPPED: {}", result.getMethod().getMethodName(), result.getThrowable());
         test.remove();
     }
@@ -51,11 +53,11 @@ public class TestListener implements ITestListener {
         } finally {
             test.remove();
         }
-
     }
 
     @Override
     public void onFinish(ITestContext context) {
+        logger.info("Test Suite Execution Finished");
         extent.flush();
     }
 

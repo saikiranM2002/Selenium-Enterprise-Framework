@@ -18,7 +18,9 @@ public class InventoryPage extends BasePage {
     }
 
     public void addProductToCart(String productName) {
-        By dynamicXpath = By.xpath("//div[text()='" + productName + "']//ancestor::div[@class='inventory_item_description']//button");
+        By dynamicXpath = By
+                .xpath("//div[text()='".concat(productName)
+                        .concat("']//ancestor::div[@class='inventory_item']//button"));
         utils.click(dynamicXpath);
     }
 

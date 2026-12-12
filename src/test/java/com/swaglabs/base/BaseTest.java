@@ -1,10 +1,10 @@
 package com.swaglabs.base;
 
-import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 
 import com.swaglabs.config.ConfigReader;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.WebDriver;
@@ -28,7 +28,8 @@ public class BaseTest {
         prefs.put("credentials_enable_service", false);
         prefs.put("profile.password_manager_enabled", false);
         prefs.put("profile.password_manager_leak_detection", false);
-        if(Boolean.parseBoolean(System.getProperty("headless", "false"))){
+
+        if (Boolean.parseBoolean(System.getProperty("headless", "false"))) {
             options.addArguments("--headless=new");
             options.addArguments("--window-size=1920,1080");
         }
@@ -41,8 +42,8 @@ public class BaseTest {
     public void setUp() {
         WebDriver localDriver;
         config = new ConfigReader();
-        String browser=System.getProperty("browser", config.getBrowser());
-        logger.info("Launching {} and Opening URL: {}",browser, config.getUrl());
+        String browser = System.getProperty("browser", config.getBrowser());
+        logger.info("Launching {} and Opening URL: {}", browser, config.getUrl());
         switch (browser.trim().toLowerCase()) {
             case "chrome":
                 localDriver = new ChromeDriver(getChromeOptions());
@@ -55,7 +56,6 @@ public class BaseTest {
         }
         localDriver.manage().window().maximize();
 
-
         // Assign the initialized driver to the current thread
         driver.set(localDriver);
 
@@ -63,7 +63,8 @@ public class BaseTest {
 
     }
 
-    // Public getter to allow Page Objects and Tests to access the thread-safe driver
+    // Public getter to allow Page Objects and Tests to access the thread-safe
+    // driver
     public WebDriver getDriver() {
         return driver.get();
     }
@@ -77,4 +78,5 @@ public class BaseTest {
 
         }
     }
+
 }

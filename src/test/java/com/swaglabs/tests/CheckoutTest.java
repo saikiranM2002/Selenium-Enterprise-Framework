@@ -12,18 +12,21 @@ public class CheckoutTest extends BaseTest {
 
     @Test
     public void verifyEndToEndOrderPlacement() {
+        String productName = "Sauce Labs Bike Light";
+
         LoginPage loginPage = new LoginPage(getDriver(), config.getExplicitWait());
         loginPage.login("standard_user", "secret_sauce");
 
         InventoryPage inventoryPage = new InventoryPage(getDriver(), config.getExplicitWait());
         Assert.assertEquals(inventoryPage.getPageTitle(), "Products");
-        inventoryPage.addProductToCart("Sauce Labs Backpack");
+        inventoryPage.addProductToCart(productName);
         Assert.assertEquals(inventoryPage.getCartBadgeCount(), "1");
 
         inventoryPage.goToCart();
 
         CartPage cartPage = new CartPage(getDriver(), config.getExplicitWait());
-        Assert.assertTrue(cartPage.isProductInCart("Sauce Labs Backpack"));
+        Assert.assertTrue(cartPage.isProductInCart(productName),
+                "Expected Product to be in Cart but not found!");
 
         cartPage.clickCheckout();
 
